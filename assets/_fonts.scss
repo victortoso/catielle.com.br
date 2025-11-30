@@ -1,0 +1,37 @@
+/*
+  This is an empty file for backward compatibility.
+  Custom font used to be defined here.
+  It will be removed eventually.
+*/
+
+//@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+//@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap');
+
+@font-face {
+  font-family: "ZT Formom";
+  src: url("/fonts/ztformom.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  font-family: 'ZT Formom';
+  src: url('fonts/ztformom.woff2') format('woff2');
+  font-size: 28px;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "TAN PEARL";
+  src: url("/fonts/tanpearl.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+h2.book-brand {
+  font-family: 'TAN PEARL';
+  src: url('fonts/tanpearl.woff2') format('woff2');
+  font-size: 48px;
+}

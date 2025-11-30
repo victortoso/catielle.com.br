@@ -1,0 +1,32 @@
+.tw {
+  display: inline-block;
+  white-space: pre-wrap; /* keeps spaces and wraps nicely */
+}
+
+
+.tw::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+}
+
+
+/* Cursor (caret) */
+.tw[data-cursor="1"]::after {
+  content: "▍";
+  margin-left: 2px;
+  animation: tw-blink 1s steps(1, end) infinite;
+  opacity: 0.9;
+}
+
+
+@keyframes tw-blink {
+  50% { opacity: 0; }
+}
+
+
+/* When finished, hide cursor if not looping */
+.tw.tw-done[data-loop="0"][data-cursor="1"]::after {
+  content: "";
+  animation: none;
+}

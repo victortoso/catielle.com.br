@@ -1,0 +1,12 @@
+{{- $url := .Get "src" -}}
+{{- $label := .Get "label" | default "Open" -}}
+{{- $class := .Get "class" | default "btn" -}}
+
+<a
+	href="{{ $url }}"
+	target="_blank"
+	rel="noopener noreferrer"
+	class="{{ $class }}"
+>
+{{ $label }}
+</a>

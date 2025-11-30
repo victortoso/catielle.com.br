@@ -1,0 +1,46 @@
+{{- $imgMain := .Get "image" -}}
+{{- $img1 := .Get "image2" -}}
+{{- $img2 := .Get "image3" -}}
+{{- $link := .Get "link" -}}
+{{- $title := .Get "title" -}}
+{{- $subtitle := .Get "subtitle" -}}
+
+{{ if $link }}
+<a href="{{ $link }}">
+{{ end }}
+<div class="card">
+{{ if $imgMain }}
+	<div class="card-image">
+		<img src="{{ $imgMain | relURL }}" class="card-img main" alt="{{ $title }}">
+	{{ if $img1 }}
+		<img src="{{ $img1 | relURL }}" class="card-img hover image-1" alt="">
+	{{ end }}
+
+
+	{{ if $img2 }}
+		<img src="{{ $img2 | relURL }}" class="card-img hover image-2" alt="">
+	{{ end }}
+	</div>
+{{ end }}
+
+	<div class="card-content">
+{{ if $title }}
+		<h3 class="card-title">{{ $title }}</h3>
+{{ end }}
+
+
+{{ if $subtitle }}
+		<p class="card-subtitle">{{ $subtitle }}</p>
+{{ end }}
+
+
+<!--
+		<div class="card-body">
+			{{ .Inner | markdownify }}
+		</div>
+-->
+	</div>
+</div>
+{{ if $link }}
+</a>
+{{ end }}

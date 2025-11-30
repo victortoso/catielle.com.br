@@ -1,0 +1,144 @@
+{{- $img1 := .Get "image" | default "" -}}
+{{- $img2 := .Get "image2" | default "" -}}
+{{- $img3 := .Get "image3" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $buy := .Get "buy" | default "" -}}
+{{- $price := .Get "price" | default "" -}}
+{{- $other1 := .Get "other1" | default "" -}}
+{{- $other2 := .Get "other2" | default "" -}}
+{{- $other3 := .Get "other3" | default "" -}}
+{{- $other1link := .Get "other1link" | default "" -}}
+{{- $other2link := .Get "other2link" | default "" -}}
+{{- $other3link := .Get "other3link" | default "" -}}
+
+{{- $uid := printf "pc-%d-%d" .Page.File.UniqueID .Ordinal -}}
+
+<section class="product-card" id="{{ $uid }}">
+  <div class="product-card__inner">
+
+    {{- if $img1 -}}
+      <div class="product-card__media">
+        <img
+          class="product-card__main"
+          src="{{ $img1 | safeURL }}"
+          alt="{{ $title | plainify }}"
+          loading="lazy"
+          data-main-image
+        >
+
+        {{- if or $img2 $img3 -}}
+          <div class="product-card__thumbs" role="tablist" aria-label="Product images">
+            <!-- Always show thumb 1 (selected by default) -->
+            <button class="product-card__thumb is-active" type="button"
+              aria-label="Show image 1"
+              data-thumb
+              data-src="{{ $img1 | safeURL }}">
+              <img src="{{ $img1 | safeURL }}" alt="" loading="lazy">
+            </button>
+
+            {{- if $img2 -}}
+              <button class="product-card__thumb" type="button"
+                aria-label="Show image 2"
+                data-thumb
+                data-src="{{ $img2 | safeURL }}">
+                <img src="{{ $img2 | safeURL }}" alt="" loading="lazy">
+              </button>
+            {{- end -}}
+
+            {{- if $img3 -}}
+              <button class="product-card__thumb" type="button"
+                aria-label="Show image 3"
+                data-thumb
+                data-src="{{ $img3 | safeURL }}">
+                <img src="{{ $img3 | safeURL }}" alt="" loading="lazy">
+              </button>
+            {{- end -}}
+          </div>
+        {{- end -}}
+      </div>
+    {{- end -}}
+
+    <div class="product-card__content">
+      {{- if $title -}}
+        <h2 class="product-card__title">{{ $title }}</h2>
+      {{- end -}}
+
+      <div class="product-card__text">
+        {{ .Inner | markdownify }}
+      </div>
+
+      <div class="row-between">
+      <span class="left-text">
+          {{- if $buy -}}
+            <a
+              onclick="return false;"
+              class="hotmart-fb hotmart__button-checkout"
+              href="{{ $buy | safeURL }}">
+              <h3 style="margin-top: 0; margin-bottom: 0;">Compre agora</h3>
+              <p style="color: black; margin-top: 0.3rem; margin-bottom: 0;">{{ $price }}</p>
+            </a>
+          {{- end -}}
+        </span>
+      <span class="right-text">
+<!--
+        <div style="text-align: right; font-size: 20px" >
+-->
+            Confira outros templates:
+          {{- if $other1 -}}
+            <br>
+            <a href="{{ $other1link }}">{{ $other1 }}</a>
+          {{- end -}}
+          {{- if $other2 -}}
+            <br>
+            <a href="{{ $other2link }}">{{ $other2 }}</a>
+          {{- end -}}
+          {{- if $other3 -}}
+            <br>
+            <a href="{{ $other3link }}">{{ $other3 }}</a>
+          {{- end -}}
+<!--
+        </div>
+-->
+        </span>
+        </div>
+      </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  const root = document.getElementById('{{ $uid }}');
+  if (!root) return;
+
+  const main = root.querySelector('[data-main-image]');
+  const thumbs = root.querySelectorAll('[data-thumb]');
+  if (!main || !thumbs.length) return;
+
+  thumbs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-src');
+      if (!src) return;
+
+      // swap main image
+      if (main.getAttribute('src') !== src) {
+        main.setAttribute('src', src);
+      }
+
+      // update active state
+      thumbs.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    });
+  });
+})();
+(function importHotmart(){ 
+    var imported = document.createElement('script');
+    imported.src = 'https://static.hotmart.com/checkout/widget.min.js';
+    document.head.appendChild(imported);
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    //link.href = 'https://static.hotmart.com/css/hotmart-fb.min.css';
+    document.head.appendChild(link);
+})();
+</script>

@@ -1,0 +1,29 @@
+{{- $img := .Get "image" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $buy := .Get "buy" | default "" -}}
+
+<section class="product-card">
+  <div class="product-card__inner">
+    {{- if $img -}}
+      <div class="product-card__media">
+        <img src="{{ $img | safeURL }}" alt="{{ $title | plainify }}" loading="lazy">
+      </div>
+    {{- end -}}
+
+    <div class="product-card__content">
+      {{- if $title -}}
+        <h2 class="product-card__title">{{ $title }}</h2>
+      {{- end -}}
+
+      <div class="product-card__text">
+        {{ .Inner | markdownify }}
+      </div>
+
+      {{- if $buy -}}
+        <a class="product-card__buy button" href="{{ $buy | safeURL }}">
+          Buy
+        </a>
+      {{- end -}}
+    </div>
+  </div>
+</section>

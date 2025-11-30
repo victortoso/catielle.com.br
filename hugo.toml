@@ -1,0 +1,52 @@
+baseURL = 'https://catielle.com.br/'
+languageCode = 'en-us'
+title = 'Catielle Andressa'
+theme = 'hugo-book'
+
+copyright = '[@toso](https://victortoso.com)'
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  BookTheme = 'light'
+  BookToC = false
+  # If the favicon is /static/favicon.png then the path would be favicon.png
+  # BookFavicon = 'favicon.png'
+  # If the logo is /static/logo.png then the path would be logo.png
+  # BookLogo = 'logo.png'
+  # For backward compatibility you can set '*' to render all sections to menu. Acts same as '/'
+  BookSection = 'docs'
+  # Configuration for indexing can be adjusted in i18n folder per language.
+  BookSearch = false
+  # Can be overwritten by same param in page frontmatter
+  BookComments = false
+
+[params.umami]
+id = "e983f7d0-87cb-4a4a-b27b-4563ad8b95cc"
+
+[menu]
+[[menu.after]]
+  pageRef = '/sobre'
+  name = 'Sobre'
+  weight = 1
+
+[[menu.after]]
+  pageRef = '/livros'
+  name = 'Livros'
+  weight = 20
+
+[[menu.after]]
+  pageRef = '/templates'
+  name = 'Templates'
+  weight = 20
+
+[[menu.after]]
+  pageRef = '/newsletter'
+  name = 'Newsletter'
+  weight = 90
+
+[[menu.after]]
+  pageRef = '/zine'
+  name = 'Zine'
+  weight = 100

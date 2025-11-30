@@ -1,0 +1,11 @@
+<span
+    class="tw"
+    data-text='{{ .Inner | plainify | safeHTMLAttr }}'
+    data-speed='{{ .Get "speed" | default "35" }}'
+    data-start='{{ .Get "start" | default "0" }}'
+    data-cursor='{{ .Get "cursor" | default "1" }}'
+    data-loop='{{ .Get "loop" | default "0" }}'
+    data-pause='{{ .Get "pause" | default "1200" }}'
+    data-random='{{ .Get "random" | default "0" }}'
+    data-respect-motion='{{ .Get "respectmotion" | default "1" }}'
+></span>

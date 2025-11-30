@@ -1,0 +1,393 @@
+@use "css/typewriter";
+
+.card {
+  display: flex;
+  flex-direction: column; /* 👈 key */
+//  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: #fff;
+  margin-bottom: 2rem;
+}
+
+
+.card-image {
+  position: relative;
+  //width: 200px;           /* adjust for your card */
+  aspect-ratio: 1 / 1;    /* optional, keeps book ratio */
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+/* Main image visible by default */
+.card-img.main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  z-index: 1;
+  opacity: 1;
+}
+
+/* Hover images stacked on top, hidden initially */
+.card-img.hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+  animation: none; /* no animation by default */
+}
+
+/* Activate animation only on hover */
+.card-image:hover .card-img.hover {
+  animation: rotateOnHover 6s infinite;
+  animation-play-state: running;
+  animation-fill-mode: forwards; /* ensures first frame respects opacity: 0 → fade-in */
+}
+
+/* Reset opacity after hover ends */
+.card-image:not(:hover) .card-img.hover {
+  opacity: 0; /* hides hover images */
+}
+
+/* Different delays for each hover image */
+.card-img.image-1 { animation-delay: 0s; }
+.card-img.image-2 { animation-delay: 3s; }
+
+/* Keyframes for looping fade in/out */
+@keyframes rotateOnHover {
+  0%   { opacity: 0; }
+  5%, 33%   { opacity: 1; }
+  33%, 66%  { opacity: 0; }
+  66%, 100% { opacity: 1; }
+}
+
+.card-content h3 {
+  //flex: 1;
+}
+
+.card-title {
+  margin: 0;
+  margin-top: 0.8rem !important;
+  margin-bottom: 0rem !important;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+
+.card-subtitle {
+  margin: 0.25rem 0 1rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.card-body {
+  margin-top: 0.5rem;
+}
+
+.carousel {
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  scroll-snap-type: x mandatory;
+}
+
+
+.carousel-track > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  width: 420px; /* card width */
+}
+
+/* Optional polish */
+.carousel::-webkit-scrollbar {
+  height: 8px;
+}
+
+.carousel::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+
+details.accordion {
+  padding: 0.4rem;
+  text-align: justify;
+  font-size: 23px
+}
+
+.markdown {
+  border: none
+}
+
+.markdown a {
+  color: #FFA6d9 !important;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+article {
+  flex: 1;
+}
+
+.book-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+footer a.flex.align-center {
+  color: #FFA6d9 !important;
+}
+
+.footer-inner {
+  font-size: 18px;
+  text-align: right;
+}
+
+.footer-inner a {
+  color: #FFA6d9 !important;
+}
+
+.accordion-header {
+  width: 100%;
+  padding: 1rem;
+  text-align: left;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+.accordion-header::after {
+  content: "+";
+  float: right;
+}
+
+
+.accordion-header.open::after {
+  content: "–";
+}
+
+
+/*
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 1rem;
+}
+*/
+
+.accordion-body.open {
+  max-height: 500px;
+  padding-bottom: 1rem;
+}
+
+.card a.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  background: #111827;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.card p > .btn {
+  all: unset;
+}
+
+p > .btn {
+display: inline-block;
+margin-top: 0.5rem;
+}
+
+a.book-btn {
+  width: 100%;
+  text-align: center;
+}
+
+.tw {
+  display: inline-block;
+  white-space: pre-wrap; /* keeps spaces and wraps nicely */
+}
+
+
+.tw::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+}
+
+
+/* Cursor (caret) */
+.tw[data-cursor="1"]::after {
+  content: "▍";
+  margin-left: 2px;
+  animation: tw-blink 1s steps(1, end) infinite;
+  opacity: 0.9;
+}
+
+
+@keyframes tw-blink {
+  50% { opacity: 0; }
+}
+
+
+/* When finished, hide cursor if not looping */
+.tw.tw-done[data-loop="0"][data-cursor="1"]::after {
+  content: "";
+  animation: none;
+}
+
+.media-block {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.media-block video {
+  width: 420px;     /* pick what you like */
+  max-width: 45%;   /* prevents it from hogging space */
+  height: auto;
+  flex: 0 0 auto;
+  margin-block-start: 1.1em;
+  margin-block-end: 1em;
+}
+
+.media-text {
+  flex: 1;
+  min-width: 0;     /* prevents weird overflow in flex layouts */
+}
+
+@media (max-width: 768px) {
+  .media-block {
+    flex-direction: column;
+  }
+  .media-block video {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.product-card__main {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-card__thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.product-card__thumb {
+  padding: 0;
+  border: 1px solid #ddd;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 82px;
+  height: 82px;
+}
+
+.product-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-card__thumb.is-active {
+  border-color: currentColor;
+}
+
+/* Force thumbs to be small */
+.product-card .product-card__thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.product-card .product-card__thumb {
+  width: 280px !important;
+  height: 280px !important;
+  //flex: 0 0 72px !important;
+  padding: 0 !important;
+  border: 1px solid #ddd;
+  background: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Ensure the <img> doesn't escape the box */
+.product-card .product-card__thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+/* Two-column layout: media left, content right */
+.product-card .product-card__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* Make each side take half (adjust if you prefer 40/60 etc.) */
+.product-card .product-card__media, {
+  flex: 1 1 0;
+  min-width: 0; /* prevents overflow pushing to new line */
+  margin-block-start: 2.5em;
+  margin-block-end: 1em;
+}
+.product-card .product-card__content {
+  flex: 1 1 0;
+  min-width: 0; /* prevents overflow pushing to new line */
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 768px) {
+  .product-card .product-card__inner {
+    flex-direction: column;
+  }
+}
+
+.product-card ul li::marker {
+  content: "☆ ";
+}
+
+/*
+a.hotmart-fb.hotmart__button-checkout {
+  background: #FFA6d9 !important;
+  color: black !important;
+  border-radius: 12px;
+}
+*/
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* keeps them vertically aligned */
+  text-align: center
+}
