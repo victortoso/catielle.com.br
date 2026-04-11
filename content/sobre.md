@@ -32,4 +32,6 @@ Acho que isso é tudo o que você precisa saber sobre mim. Por enquanto.
 
 </br>
 
+<div class="contact-me">
 Fale comigo no catielle [arroba] posteo [ponto] net
+</div>
