@@ -1,5 +1,9 @@
 @use "css/typewriter";
 
+.book-article h1 {
+  text-align: center;
+}
+
 .card {
   display: flex;
   flex-direction: column; /* 👈 key */

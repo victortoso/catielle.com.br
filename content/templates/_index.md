@@ -33,10 +33,6 @@ weight: 50
     image3="/imgs/templates/newsletter3.png"
 />}}
 
-{{< /carousel >}}
-
-{{< carousel >}}
-
 {{< lcard
     title="Moleskine Digital"
     subtitle="R$ 37,00"
