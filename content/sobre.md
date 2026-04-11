@@ -4,7 +4,7 @@ weight: 1
 
 <div class="media-block">
 
-<video controls>
+<video controls poster="/imgs/bio-poster.jpg">
   <source src="/videos/bio.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
