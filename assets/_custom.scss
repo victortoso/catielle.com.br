@@ -378,6 +378,14 @@ a.book-btn {
   .product-card .product-card__inner {
     flex-direction: column;
   }
+  .product-card .product-card__media {
+    width: 100%;
+    flex: none;
+  }
+  .product-card .product-card__thumb {
+    width: 80px !important;
+    height: 80px !important;
+  }
 }
 
 .product-card ul li::marker {
