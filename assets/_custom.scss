@@ -95,31 +95,30 @@
 }
 
 .carousel {
-  overflow-x: auto;
   padding-bottom: 1rem;
 }
 
 .carousel-track {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  scroll-snap-type: x mandatory;
 }
-
 
 .carousel-track > * {
-  flex: 0 0 auto;
   scroll-snap-align: start;
-  width: 420px; /* card width */
+  width: 100%;
 }
 
-/* Optional polish */
-.carousel::-webkit-scrollbar {
-  height: 8px;
+@media (max-width: 900px) {
+  .carousel-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.carousel::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 4px;
+@media (max-width: 480px) {
+  .carousel-track {
+    grid-template-columns: 1fr;
+  }
 }
 
 details.accordion {
